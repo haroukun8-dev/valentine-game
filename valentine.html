@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    overflow:hidden;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    text-align:center;
+    color:white;
+}
+
+/* PAGE 1 */
+.page1{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.page1 h1{
+    font-size:50px;
+    margin-bottom:30px;
+}
+
+.buttons{
+    display:flex;
+    gap:20px;
+}
+
+button{
+    padding:15px 40px;
+    font-size:18px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+    position:relative;
+}
+
+.yes{
+    background:white;
+    color:#ff4d6d;
+}
+
+.yes:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px white;
+}
+
+.no{
+    background:#333;
+    color:white;
+}
+
+.no:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 15px black;
+}
+
+/* PAGE 2 (YES) */
+.page2{
+    display:none;
+    height:100vh;
+    background:radial-gradient(circle at top,#ff9a9e,#fad0c4,#fbc2eb);
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+#bouquet{
+    font-size:250px;
+    opacity:0;
+    animation:floatIn 2s ease forwards;
+}
+
+.title{
+    font-family:'Playfair Display', serif;
+    font-size:40px;
+    margin-top:20px;
+    opacity:0;
+    animation:fadeInText 2s 0.5s forwards;
+}
+
+.subtitle{
+    font-size:18px;
+    margin-top:5px;
+    opacity:0;
+    animation:fadeInText 2s 1s forwards;
+}
+
+/* Floating small flowers */
+.flower{
+    position:absolute;
+    font-size:40px;
+    animation:floatFlower linear infinite;
+    opacity:0.8;
+}
+
+/* PAGE NO */
+.pageNo{
+    display:none;
+    height:100vh;
+    background: linear-gradient(135deg,#555,#222);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:150px;
+    color:#fff;
+}
+
+/* Animations */
+@keyframes floatIn {
+    0% { transform: translateY(100px); opacity:0; }
+    50% { transform: translateY(-20px); opacity:1; }
+    100% { transform: translateY(0); opacity:1; }
+}
+
+@keyframes fadeInText {
+    from { opacity:0; transform:translateY(20px);}
+    to { opacity:1; transform:translateY(0);}
+}
+
+@keyframes floatFlower {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-20vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page1" id="page1">
+    <h1>Can you be my Valentine? ❤️</h1>
+
+    <div class="buttons">
+        <button class="yes" onclick="showPage2()">Yes 💖</button>
+        <button class="no" id="noBtn">No 😢</button>
+    </div>
+</div>
+
+<!-- PAGE 2 (YES) -->
+<div class="page2" id="page2">
+    <div id="bouquet">💐</div>
+    <div class="title">Flowers For You</div>
+    <div class="subtitle">Because you deserve something beautiful 💕</div>
+</div>
+
+<!-- PAGE NO -->
+<div class="pageNo" id="pageNo">🖕🏼</div>
+
+<script>
+function showPage2(){
+    document.getElementById("page1").style.display="none";
+    document.getElementById("page2").style.display="flex";
+
+    const flowerEmojis=["🌸","🌹","🌺","💮","💐"];
+    for(let i=0;i<15;i++){
+        const f = document.createElement("div");
+        f.className="flower";
+        f.innerHTML=flowerEmojis[Math.floor(Math.random()*flowerEmojis.length)];
+        f.style.left=Math.random()*100+"vw";
+        f.style.fontSize=(30+Math.random()*30)+"px";
+        f.style.animationDuration=(5+Math.random()*5)+"s";
+        document.getElementById("page2").appendChild(f);
+    }
+}
+
+// No button → go to NO page
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", function(){
+    const x=Math.random()*70;
+    const y=Math.random()*50;
+    noBtn.style.transform=`translate(${x}px, ${y}px)`;
+});
+
+noBtn.addEventListener("click", function(){
+    document.getElementById("page1").style.display="none";
+    document.getElementById("pageNo").style.display="flex";
+});
+</script>
+
+</body>
+</html>
